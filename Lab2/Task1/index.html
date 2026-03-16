@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Kero Form</title>
+
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+
+<body class="bg-light">
+
+    <div id="app" class="container mt-5">
+
+        <div class="card shadow p-4">
+
+            <h3 class="text-center text-primary mb-4">User Data</h3>
+
+            <div v-if="step==1">
+
+                <div class="mb-3">
+                    <label class="form-label">Title</label>
+                    <input type="text" class="form-control" v-model="form.title">
+                    <small class="text-danger" v-if="errors.title">{{errors.title}}</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Content</label>
+                    <textarea class="form-control" v-model="form.content"></textarea>
+                    <small class="text-danger" v-if="errors.content">{{errors.content}}</small>
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Category</label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" value="Testing" v-model="form.category">
+                        <label class="form-check-label">Testing</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" value="Developing" v-model="form.category">
+                        <label class="form-check-label">Developing</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" value="Networking" v-model="form.category">
+                        <label class="form-check-label">Networking</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" value="Designing" v-model="form.category">
+                        <label class="form-check-label">Designing</label>
+                    </div>
+
+                    <small class="text-danger" v-if="errors.category">{{errors.category}}</small>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Series</label>
+
+                    <select class="form-select" v-model="form.series">
+                        <option value="">Choose Series</option>
+                        <option>First</option>
+                        <option>Second</option>
+                        <option>Third</option>
+                    </select>
+
+                    <small class="text-danger" v-if="errors.series">{{errors.series}}</small>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">Share On</label>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Facebook" v-model="form.shareon">
+                        <label class="form-check-label">Facebook</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Twitter" v-model="form.shareon">
+                        <label class="form-check-label">Twitter</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="LinkedIn" v-model="form.shareon">
+                        <label class="form-check-label">LinkedIn</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="Instagram" v-model="form.shareon">
+                        <label class="form-check-label">Instagram</label>
+                    </div>
+
+                </div>
+
+                <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" v-model="form.shareImmediately">
+                    <label class="form-check-label">Share Immediately</label>
+                </div>
+
+                <button class="btn btn-primary w-100" @click="nextStep">
+                    Next
+                </button>
+
+            </div>
+
+            <div v-if="step==2">
+
+                <div class="mb-2"><b>Title:</b> {{form.title}}</div>
+                <div class="mb-2"><b>Content:</b> {{form.content}}</div>
+                <div class="mb-2"><b>Category:</b> {{form.category}}</div>
+                <div class="mb-2"><b>Series:</b> {{form.series}}</div>
+
+                <div class="mb-2">
+                    <b>Share On:</b>
+                    <ul>
+                        <li v-for="s in form.shareon">{{s}}</li>
+                    </ul>
+                </div>
+
+                <div class="mb-3">
+                    <b>Share Immediately:</b> {{form.shareImmediately}}
+                </div>
+
+                <button class="btn btn-secondary w-100 mb-2" @click="step=1">
+                    Prev
+                </button>
+
+                <button class="btn btn-warning w-100">
+                    Submit
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        Vue.createApp({
+
+            data() {
+
+                return {
+
+                    step: 1,
+
+                    form: {
+                        title: "",
+                        content: "",
+                        category: "",
+                        series: "",
+                        shareon: [],
+                        shareImmediately: false
+                    },
+
+                    errors: {}
+
+                }
+
+            },
+
+            methods: {
+
+                nextStep() {
+
+                    this.errors = {}
+
+                    if (!this.form.title) {
+                        this.errors.title = "Title is required"
+                    }
+
+                    if (!this.form.content) {
+                        this.errors.content = "Content is required"
+                    }
+
+                    if (!this.form.category) {
+                        this.errors.category = "Category is required"
+                    }
+
+                    if (!this.form.series) {
+                        this.errors.series = "Series is required"
+                    }
+
+                    if (Object.keys(this.errors).length === 0) {
+                        this.step = 2
+                    }
+
+                }
+
+            }
+
+        }).mount("#app")
+
+    </script>
+
+</body>
+
+</html>

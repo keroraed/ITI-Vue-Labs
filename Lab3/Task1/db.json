@@ -1,0 +1,29 @@
+{
+  "students": [
+    {
+      "id": 100,
+      "name": "Kerolos",
+      "city": "Assiut"
+    },
+    {
+      "id": 200,
+      "name": "Abdelrahman",
+      "city": "Cairo"
+    },
+    {
+      "id": 300,
+      "name": "Mina",
+      "city": "Alexandria"
+    },
+    {
+      "id": 400,
+      "name": "Khaled",
+      "city": "Minia"
+    },
+    {
+      "id": 500,
+      "name": "Mohamedd",
+      "city": "Aswan"
+    }
+  ]
+}
